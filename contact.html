@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- preview only: remove at launch -->
+<title>Contact | Steeldust Creative — Houston &amp; DFW Content Agency</title>
+<meta name="description" content="Start a project with Steeldust Creative, a videographer and content agency serving Houston and Dallas–Fort Worth, TX.">
+<meta property="og:title" content="Contact | Steeldust Creative">
+<meta property="og:description" content="Let's build something. Houston &amp; DFW.">
+<meta property="og:image" content="assets/brand/og-image.jpg">
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Unbounded:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  .contact-wrap { position: relative; overflow: hidden; }
+  .contact { position: relative; z-index: 1; padding: clamp(60px, 10vw, 140px) var(--gutter) clamp(70px, 10vw, 140px); max-width: 1100px; margin: 0 auto; }
+  .contact .h-xl { margin-bottom: 18px; }
+  .contact .accent-bar { width: 140px; margin-bottom: clamp(50px, 7vw, 90px); }
+  .rows { border-top: 1px solid var(--line); margin-bottom: 56px; }
+  .row { display: grid; grid-template-columns: 200px 1fr; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .row dt { font-family: var(--wide); font-size: 11px; letter-spacing: .2em; text-transform: uppercase; color: var(--navy); }
+  .row dd { font-size: clamp(18px, 2vw, 24px); }
+  .row dd a { border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .row dd a:hover { border-color: var(--ink); }
+  @media (max-width: 760px) { .row { grid-template-columns: 1fr; gap: 4px; } }
+</style>
+</head>
+<body data-page="contact">
+<div data-header></div>
+
+<div class="contact-wrap">
+<img class="ghost-horse" data-parallax=".2" src="assets/brand/horse.svg" alt="" style="height:85%;right:-4%;top:12%">
+<main class="contact">
+  <h1 class="h-xl rv">Let's build <span class="outline">something.</span></h1>
+  <span class="accent-bar rv"></span>
+
+  <dl class="rows rv">
+    <div class="row"><dt>Email</dt><dd><a data-email></a></dd></div>
+    <div class="row"><dt>Instagram</dt><dd><a data-instagram target="_blank" rel="noopener"></a></dd></div>
+    <div class="row"><dt>YouTube</dt><dd class="todo">Link to come</dd></div>
+    <div class="row"><dt>Location</dt><dd>Dallas–Fort Worth &amp; Houston, TX</dd></div>
+  </dl>
+
+  <a class="btn big rv" data-mailto href="#">Email Steeldust <span class="arrow">→</span></a>
+</main>
+</div>
+
+<div data-footer></div>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/motion.js"></script>
+</body>
+</html>

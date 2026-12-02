@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><!-- preview only: remove at launch -->
+<title>About | Steeldust Creative — Houston &amp; DFW Content Agency</title>
+<meta name="description" content="Steeldust Creative: shoot, edit, post, grow. A content agency and videographer based in Dallas–Fort Worth and Houston, founded by McConnell Gorman.">
+<meta property="og:title" content="About | Steeldust Creative">
+<meta property="og:description" content="Shoot. Edit. Post. Grow. Based in Dallas–Fort Worth &amp; Houston.">
+<meta property="og:image" content="assets/brand/og-image.jpg">
+<link rel="icon" href="assets/brand/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Unbounded:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+  /* About us */
+  .about-us { position: relative; overflow: hidden; padding: clamp(60px, 9vw, 120px) 0 clamp(60px, 8vw, 100px); }
+  .ghost { position: absolute; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: center; gap: 0; z-index: 0; }
+  .ghost span { font-family: var(--wide); font-weight: 900; font-size: clamp(110px, 20vw, 300px); line-height: .9; white-space: nowrap; color: #fff; -webkit-text-stroke: 2px #e7e7ec; paint-order: stroke fill; text-transform: uppercase; }
+  .ghost span:nth-child(2) { margin-left: -12vw; }
+  .ghost span:nth-child(3) { margin-left: -4vw; }
+  .catch { position: relative; z-index: 1; text-align: center; font-family: var(--wide); font-weight: 900; text-transform: uppercase; font-size: clamp(48px, 10vw, 150px); line-height: .95; letter-spacing: .01em; margin-bottom: clamp(50px, 8vw, 100px); }
+  .catch > span { display: block; color: #c9cad3; }
+  .catch > span.grow { color: var(--navy); }
+  .about-block { position: relative; z-index: 1; display: grid; grid-template-columns: 220px 1fr 1fr; gap: 40px; }
+  .about-block h2 { font-family: var(--wide); font-weight: 800; font-size: 22px; letter-spacing: .04em; }
+  .about-block .loc { grid-column: 2 / -1; font-style: italic; color: var(--gray); margin-top: -10px; }
+  .divider { position: relative; z-index: 1; border: 0; border-top: 1px solid var(--line); margin-top: clamp(50px, 7vw, 90px); }
+
+  /* Meet the founder */
+  .founder { padding: clamp(60px, 8vw, 110px) 0 clamp(70px, 9vw, 130px); position: relative; }
+  .founder-head { position: relative; padding-left: calc(var(--gutter) + clamp(0px, 6vw, 110px)); margin-bottom: 16px; }
+  .founder-head .h-xl { font-size: clamp(30px, 5.6vw, 80px); }
+  .founder-head .h-xl .solid { position: relative; display: inline-block; }
+  .founder-head .h-xl .solid::after { content: ""; position: absolute; right: 0; bottom: -.1em; height: .09em; min-height: 4px; width: 100vw; background: var(--navy); }
+  .founder .sub { padding-left: calc(var(--gutter) + clamp(0px, 6vw, 110px)); margin: 34px 0 clamp(50px, 7vw, 90px); }
+  .founder-body { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(36px, 6vw, 90px); align-items: start; }
+  .photo { position: relative; aspect-ratio: 4/5; max-width: 480px; }
+  .photo::before { content: ""; position: absolute; left: -22px; bottom: -22px; width: 62%; height: 52%; background: var(--navy); }
+  .photo .frame { position: relative; height: 100%; border: 10px solid var(--ink); background: linear-gradient(160deg, #ececef, #cfcfd5); display: grid; place-items: center; }
+  .photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+  .story p { margin-bottom: 1.2em; font-size: clamp(17px, 1.5vw, 20px); }
+  .sketch { position: absolute; right: var(--gutter); bottom: 30px; opacity: .25; }
+
+  /* What we do */
+  .what { --bg: #fafafb; position: relative; overflow: hidden; padding: clamp(70px, 9vw, 130px) 0 clamp(90px, 11vw, 160px); background: #fafafb; }
+  .what .h-lg { max-width: 1050px; }
+  .what .accent-bar { width: clamp(160px, 22vw, 320px); margin: 20px 0 clamp(60px, 8vw, 110px); }
+  .cols { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
+  .col { position: relative; }
+  .col:nth-child(2) { margin-top: 90px; } .col:nth-child(3) { margin-top: 30px; } .col:nth-child(4) { margin-top: 120px; }
+  .col .lbl { font-family: var(--wide); font-weight: 800; font-size: clamp(20px, 2vw, 28px); color: var(--navy); letter-spacing: .03em; }
+  .col .lbl::before { content: ""; display: block; width: 10px; height: 10px; background: var(--navy); margin-bottom: 18px; }
+  .col h3 { font-family: var(--serif); font-weight: 500; font-size: 19px; margin: 10px 0 10px; }
+  .col p { font-size: 16.5px; color: #3a3a40; }
+  .connector { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  .connector path { fill: none; stroke: #c9cad3; stroke-width: 1; stroke-dasharray: 4 5; }
+
+  @media (max-width: 900px) {
+    .about-block { grid-template-columns: 1fr; gap: 18px; }
+    .about-block .loc { grid-column: auto; margin-top: 0; }
+    .founder-body { grid-template-columns: 1fr; }
+    .photo { max-width: 360px; margin-left: 22px; }
+    .cols { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
+    .col:nth-child(n) { margin-top: 0; } .col:nth-child(even) { margin-top: 50px; }
+    .connector { display: none; }
+  }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } .col:nth-child(even) { margin-top: 0; } }
+</style>
+</head>
+<body data-page="about">
+<div data-header></div>
+
+<main>
+  <!-- ABOUT US -->
+  <section class="about-us">
+    <div class="ghost" aria-hidden="true"><span>Steeldust · Steeldust</span><span>Creative · Shoot · Edit</span><span>Post · Grow · Steeldust</span></div>
+    <h1 class="catch rv"><span>Shoot.</span><span>Edit.</span><span>Post.</span><span class="grow">Grow.</span></h1>
+    <div class="wrap about-block rv">
+      <h2>ABOUT US</h2>
+      <p class="todo">[About Us text, column one: to come from McConnell]</p>
+      <p class="todo">[About Us text, column two: to come from McConnell]</p>
+      <p class="loc">Based in Dallas–Fort Worth &amp; Houston.</p>
+    </div>
+    <div class="wrap"><hr class="divider"></div>
+  </section>
+
+  <!-- MEET THE FOUNDER -->
+  <section class="founder">
+    <img class="ghost-horse" data-parallax=".15" src="assets/brand/horse.svg" alt="" style="height:120px;right:var(--gutter);bottom:40px;opacity:.18">
+    <div class="founder-head rv"><h2 class="h-xl"><span class="solid">Meet</span> <span class="outline">the founder</span></h2></div>
+    <p class="sub rv todo" style="font-style:normal">[Subheadline: to come from McConnell]</p>
+    <div class="wrap founder-body">
+      <div class="photo rv"><div class="frame"><span class="sub todo" style="font-style:normal">Photo · to come</span></div></div>
+      <div class="story rv">
+        <p class="todo">[Founder story, paragraph one. McConnell is writing this himself; it goes in word for word.]</p>
+        <p class="todo">[Paragraph two]</p>
+        <p class="todo">[Paragraph three, optional]</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO (draft copy from the brief, pending McConnell's approval) -->
+  <section class="what">
+    <img class="ghost-horse" data-parallax=".3" src="assets/brand/horse.svg" alt="" style="height:95%;right:4%;top:8%">
+    <div class="wrap" style="position:relative;z-index:1">
+      <h2 class="h-lg rv">We make brands impossible to <span class="outline">scroll past.</span></h2>
+      <span class="accent-bar rv"></span>
+      <div class="cols" data-cols>
+        <svg class="connector" aria-hidden="true"><path d=""/></svg>
+        <div class="col rv"><div class="lbl">SHOOT.</div><h3>Highest-level production.</h3><p>Cinema cameras, a tight crew, and a plan for every frame, whether it's a game day, a launch, or your storefront.</p></div>
+        <div class="col rv"><div class="lbl">EDIT.</div><h3>Built to stop the scroll.</h3><p>Short-form edits paced for social, with sound, rhythm, and hooks that keep people watching.</p></div>
+        <div class="col rv"><div class="lbl">POST.</div><h3>Content that shows up.</h3><p>We run your channels: consistent posting, the right formats, and timing that puts your brand in front of the right people.</p></div>
+        <div class="col rv"><div class="lbl">GROW.</div><h3>Views that turn into business.</h3><p>We track what works and keep refining, so attention turns into engagement, leads, and customers.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div data-footer></div>
+<script src="assets/js/content.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/motion.js"></script>
+<script>
+  /* thin connector line between the staggered column markers */
+  (function () {
+    var box = document.querySelector("[data-cols]"), svg = box.querySelector("svg"), path = svg.querySelector("path");
+    function draw() {
+      var b = box.getBoundingClientRect(), pts = [];
+      box.querySelectorAll(".lbl").forEach(function (l) { var r = l.getBoundingClientRect(); pts.push([r.left - b.left + 5, r.top - b.top + 5]); });
+      svg.setAttribute("width", b.width); svg.setAttribute("height", b.height);
+      path.setAttribute("d", pts.map(function (p, i) {
+        if (!i) return "M" + p[0] + " " + p[1];
+        var q = pts[i - 1], mx = (q[0] + p[0]) / 2;
+        return "C" + mx + " " + q[1] + " " + mx + " " + p[1] + " " + p[0] + " " + p[1];
+      }).join(" "));
+    }
+    addEventListener("resize", draw); addEventListener("load", draw); setTimeout(draw, 900);
+  })();
+</script>
+</body>
+</html>
