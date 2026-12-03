@@ -40,28 +40,11 @@
   if (footer) footer.outerHTML =
     '<footer class="site-footer">' +
     '<div class="footer-top"><a class="btn big" href="' + mailto + '">Get in touch <span class="arrow">→</span></a>' +
-    '<div class="footer-links">' + social + '<span>' + esc(cfg.location) + '</span></div></div>' +
+    '<div class="footer-links">' + social + '</div></div>' +
     '<div class="footer-mid"><a href="index.html">' + logoHTML(true) + '</a><a href="mailto:' + cfg.email + '">' + cfg.email + '</a></div>' +
-    '<div class="footer-giant" aria-hidden="true"><img src="assets/brand/horse.svg" alt=""><span class="giant">Steeldust</span></div>' +
     '<p class="legal">© ' + new Date().getFullYear() + ' Steeldust Creative. All rights reserved. Steeldust Creative is a DBA of Gorman &amp; Gorman Industries LLC.</p>' +
     '</footer>';
 
-  /* fit the giant footer wordmark (horse + STEELDUST) exactly to the footer width */
-  function fitGiant() {
-    var g = document.querySelector(".footer-giant"); if (!g) return;
-    var s = g.querySelector(".giant"), img = g.querySelector("img");
-    s.style.fontSize = "100px"; img.style.height = "95px";
-    var gap = parseFloat(getComputedStyle(g).columnGap) || 20;
-    var avail = g.clientWidth - img.offsetWidth - gap;
-    var fs = Math.max(30, 100 * avail / s.scrollWidth * .98);
-    s.style.fontSize = fs + "px"; img.style.height = (fs * .95) + "px";
-    /* the horse grew with the text, so take its extra width back out */
-    avail = g.clientWidth - img.offsetWidth - gap;
-    fs = Math.max(30, fs * avail / s.scrollWidth * .99);
-    s.style.fontSize = fs + "px"; img.style.height = (fs * .95) + "px";
-  }
-  fitGiant(); addEventListener("resize", fitGiant);
-  if (document.fonts) document.fonts.ready.then(fitGiant);
 
   document.querySelectorAll("[data-mailto]").forEach(function (a) { a.href = mailto; });
   document.querySelectorAll("[data-email]").forEach(function (a) { a.href = "mailto:" + cfg.email; a.textContent = cfg.email; });
@@ -154,6 +137,7 @@
   var force = q.has("intro");
   if (intro && cfg.playIntro && (force || !store("sd-intro"))) {
     store("sd-intro", "1");
+    window.SD_INTRO_PLAYING = true;
     document.body.classList.add("intro-lock");
     intro.hidden = false;
     var mark = intro.querySelector(".intro-mark");
@@ -185,6 +169,7 @@
     function finish() {
       if (finished) return; finished = true;
       intro.classList.add("done"); document.body.classList.remove("intro-lock");
+      window.SD_INTRO_PLAYING = false; document.dispatchEvent(new Event("sd:intro-done"));
       setTimeout(function () { intro.remove(); }, 600);
     }
     setTimeout(finish, 2900);

@@ -83,20 +83,6 @@
     var y = scrollY, vh = innerHeight;
     vel = vel * .85 + (y - lastY) * .15; lastY = y;
 
-    if (reveal) {
-      var r = reveal.getBoundingClientRect();
-      var p = reduce ? 1 : clamp(-r.top / (r.height - vh), 0, 1);
-      var e = p * p * (3 - 2 * p);
-      /* zoom into a solid point of the horse (46%, 56%) so it fills the screen */
-      var vw = reveal.clientWidth, base = Math.min(vh * .62, vw * .8 * 1000 / 789.3);
-      var mh = base * (1 + e * 38), mw = mh * 789.3 / 1000;
-      var fx = .5 + (.462 - .5) * e, fy = .5 + (.557 - .5) * e;
-      reveal.style.setProperty("--mh", mh.toFixed(1) + "px");
-      reveal.style.setProperty("--mx", (vw / 2 - fx * mw).toFixed(1) + "px");
-      reveal.style.setProperty("--my", (vh / 2 - fy * mh).toFixed(1) + "px");
-      reveal.style.setProperty("--a", clamp((p - .35) / .45, 0, 1).toFixed(3));
-      reveal.style.setProperty("--p", p.toFixed(3));
-    }
     if (kin && !reduce) {
       var kr = kin.getBoundingClientRect();
       var off = (vh - kr.top) * .35, skew = clamp(vel * -.12, -12, 12);
@@ -126,23 +112,56 @@
   addEventListener("resize", req);
   frame();
 
+
+  /* ---------- Home: horse holds, then zooms by itself into the full-screen reel ---------- */
+  if (reveal) {
+    var HOLD = 1100, ZOOM = 1700, t0 = null;
+    function setReveal(p) {
+      var e = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;  /* ease in-out */
+      var vw = reveal.clientWidth, vh2 = reveal.clientHeight;
+      var base = Math.min(vh2 * .66, vw * .8 * 1000 / 789.3);
+      var mh = base * (1 + e * 38), mw = mh * 789.3 / 1000;
+      /* start: horse centred, nudged up a touch; end: zoomed into a solid point (46%, 56%) */
+      var fx = .5 + (.462 - .5) * e, fy = .5 + (.557 - .5) * e;
+      var cy = vh2 * (.47 + .03 * e);
+      reveal.style.setProperty("--mh", mh.toFixed(1) + "px");
+      reveal.style.setProperty("--mx", (vw / 2 - fx * mw).toFixed(1) + "px");
+      reveal.style.setProperty("--my", (cy - fy * mh).toFixed(1) + "px");
+      reveal.style.setProperty("--a", clamp((p - .45) / .45, 0, 1).toFixed(3));
+      reveal.style.setProperty("--p", p.toFixed(3));
+      reveal.classList.toggle("open", p >= 1);
+    }
+    function fitHeight() {
+      var h = header ? header.offsetHeight : 0;
+      reveal.style.setProperty("--hh", h + "px");
+    }
+    fitHeight(); addEventListener("resize", function () { fitHeight(); setReveal(t0 === null ? 0 : clamp((performance.now() - t0 - HOLD) / ZOOM, 0, 1)); });
+    function run(now) {
+      if (t0 === null) t0 = now;
+      var p = clamp((now - t0 - HOLD) / ZOOM, 0, 1);
+      setReveal(p);
+      if (p < 1) requestAnimationFrame(run);
+    }
+    if (reduce) setReveal(1);
+    else {
+      setReveal(0);
+      var go = function () { requestAnimationFrame(run); };
+      if (window.SD_INTRO_PLAYING) document.addEventListener("sd:intro-done", go, { once: true }); else go();
+    }
+  }
+
   /* ---------- Cursor (desktop only) ---------- */
   if (fine && !reduce) {
     var cur = document.createElement("div"); cur.className = "cursor"; cur.innerHTML = "<span>Play</span>";
     document.body.appendChild(cur); document.body.classList.add("has-cursor");
-    var cx = -100, cy = -100, tx = -100, ty = -100;
-    addEventListener("mousemove", function (e) { tx = e.clientX; ty = e.clientY; }, { passive: true });
-    (function loop() {
-      cx += (tx - cx) * .22; cy += (ty - cy) * .22;
-      cur.style.transform = "translate3d(" + cx + "px," + cy + "px,0)";
-      requestAnimationFrame(loop);
-    })();
+    /* no trailing: the cursor sits exactly on the pointer */
+    addEventListener("mousemove", function (e) { cur.style.transform = "translate3d(" + e.clientX + "px," + e.clientY + "px,0)"; }, { passive: true });
     document.addEventListener("mouseover", function (e) {
       var t = e.target;
       cur.classList.toggle("play", !!t.closest(".tile[data-video], [data-reel]"));
       cur.classList.toggle("link", !t.closest(".tile[data-video], [data-reel]") && !!t.closest("a, button"));
     });
-    document.addEventListener("mouseleave", function () { tx = ty = -100; });
+    document.addEventListener("mouseleave", function () { cur.style.transform = "translate3d(-100px,-100px,0)"; });
 
     /* magnetic buttons */
     document.querySelectorAll(".btn").forEach(function (b) {

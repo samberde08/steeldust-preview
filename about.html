@@ -46,7 +46,7 @@
   /* What we do */
   .what { --bg: #fafafb; position: relative; overflow: hidden; padding: clamp(70px, 9vw, 130px) 0 clamp(90px, 11vw, 160px); background: #fafafb; }
   .what .h-lg { max-width: 1050px; }
-  .what .accent-bar { width: clamp(160px, 22vw, 320px); margin: 20px 0 clamp(60px, 8vw, 110px); }
+  .what .accent-bar { width: clamp(160px, 22vw, 320px); margin: 20px 0 0; }
   .cols { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
   .col { position: relative; }
   .col:nth-child(2) { margin-top: 90px; } .col:nth-child(3) { margin-top: 30px; } .col:nth-child(4) { margin-top: 120px; }
@@ -86,34 +86,12 @@
     <div class="wrap"><hr class="divider"></div>
   </section>
 
-  <!-- MEET THE FOUNDER -->
-  <section class="founder">
-    <img class="ghost-horse" data-parallax=".15" src="assets/brand/horse.svg" alt="" style="height:120px;right:var(--gutter);bottom:40px;opacity:.18">
-    <div class="founder-head rv"><h2 class="h-xl"><span class="solid">Meet</span> <span class="outline">the founder</span></h2></div>
-    <p class="sub rv todo" style="font-style:normal">[Subheadline: to come from McConnell]</p>
-    <div class="wrap founder-body">
-      <div class="photo rv"><div class="frame"><span class="sub todo" style="font-style:normal">Photo · to come</span></div></div>
-      <div class="story rv">
-        <p class="todo">[Founder story, paragraph one. McConnell is writing this himself; it goes in word for word.]</p>
-        <p class="todo">[Paragraph two]</p>
-        <p class="todo">[Paragraph three, optional]</p>
-      </div>
-    </div>
-  </section>
-
   <!-- WHAT WE DO (draft copy from the brief, pending McConnell's approval) -->
   <section class="what">
     <img class="ghost-horse" data-parallax=".3" src="assets/brand/horse.svg" alt="" style="height:95%;right:4%;top:8%">
     <div class="wrap" style="position:relative;z-index:1">
       <h2 class="h-lg rv">We make brands impossible to <span class="outline">scroll past.</span></h2>
       <span class="accent-bar rv"></span>
-      <div class="cols" data-cols>
-        <svg class="connector" aria-hidden="true"><path d=""/></svg>
-        <div class="col rv"><div class="lbl">SHOOT.</div><h3>Highest-level production.</h3><p>Cinema cameras, a tight crew, and a plan for every frame, whether it's a game day, a launch, or your storefront.</p></div>
-        <div class="col rv"><div class="lbl">EDIT.</div><h3>Built to stop the scroll.</h3><p>Short-form edits paced for social, with sound, rhythm, and hooks that keep people watching.</p></div>
-        <div class="col rv"><div class="lbl">POST.</div><h3>Content that shows up.</h3><p>We run your channels: consistent posting, the right formats, and timing that puts your brand in front of the right people.</p></div>
-        <div class="col rv"><div class="lbl">GROW.</div><h3>Views that turn into business.</h3><p>We track what works and keep refining, so attention turns into engagement, leads, and customers.</p></div>
-      </div>
     </div>
   </section>
 </main>
@@ -122,22 +100,5 @@
 <script src="assets/js/content.js"></script>
 <script src="assets/js/site.js"></script>
 <script src="assets/js/motion.js"></script>
-<script>
-  /* thin connector line between the staggered column markers */
-  (function () {
-    var box = document.querySelector("[data-cols]"), svg = box.querySelector("svg"), path = svg.querySelector("path");
-    function draw() {
-      var b = box.getBoundingClientRect(), pts = [];
-      box.querySelectorAll(".lbl").forEach(function (l) { var r = l.getBoundingClientRect(); pts.push([r.left - b.left + 5, r.top - b.top + 5]); });
-      svg.setAttribute("width", b.width); svg.setAttribute("height", b.height);
-      path.setAttribute("d", pts.map(function (p, i) {
-        if (!i) return "M" + p[0] + " " + p[1];
-        var q = pts[i - 1], mx = (q[0] + p[0]) / 2;
-        return "C" + mx + " " + q[1] + " " + mx + " " + p[1] + " " + p[0] + " " + p[1];
-      }).join(" "));
-    }
-    addEventListener("resize", draw); addEventListener("load", draw); setTimeout(draw, 900);
-  })();
-</script>
 </body>
 </html>

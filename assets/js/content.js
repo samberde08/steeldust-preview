@@ -45,14 +45,14 @@ window.SITE = {
      Without a logo file the name shows as text.
      hidden: true keeps a client off the site. */
   clients: [
-    { name: "Big 12 Conference", logo: "" },
-    { name: "Bruce Bolt",        logo: "" },
-    { name: "Oklahoma Sooners",  logo: "" },
-    { name: "Breakaway",         logo: "" },
-    { name: "Nike",              logo: "" },
+    { name: "Big 12 Conference", logo: "assets/clients/big-12.png" },
+    { name: "Bruce Bolt",        logo: "assets/clients/bruce-bolt.png" },
+    { name: "Oklahoma Sooners",  logo: "assets/clients/oklahoma-sooners.png" },
+    { name: "Breakaway",         logo: "assets/clients/breakaway.svg" },
+    { name: "Nike",              logo: "assets/clients/nike.svg" },
     { name: "Crown Golf",        logo: "" },
     { name: "Scarlett",          logo: "" },
-    { name: "BIG3",              logo: "" },
+    { name: "BIG3",              logo: "assets/clients/big3.png" },
     { name: "Warner Bros.",      logo: "", hidden: true }, // PENDING agency approval
     { name: "Lionsgate",         logo: "", hidden: true }  // PENDING agency approval
   ]

@@ -193,8 +193,8 @@ body.intro-lock { overflow: hidden; }
 .rv.in { opacity: 1; transform: none; }
 
 /* ---------- Horse-mask reel reveal (home) ---------- */
-.horse-reveal { position: relative; height: 230vh; height: 230svh; }
-.hr-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.horse-reveal { position: relative; height: calc(100vh - var(--hh, 90px)); height: calc(100svh - var(--hh, 90px)); min-height: 320px; }
+.hr-sticky { position: relative; height: 100%; overflow: hidden; }
 .hr-reel {
   position: absolute; inset: 0; background: #0d0d10;
   -webkit-mask-image: url(../brand/horse.svg), linear-gradient(rgba(0,0,0,var(--a,0)), rgba(0,0,0,var(--a,0)));
@@ -247,7 +247,7 @@ body.intro-lock { overflow: hidden; }
 .cursor { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; mix-blend-mode: difference; }
 .cursor span { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #fff;
   display: grid; place-items: center; font-family: var(--wide); font-size: 0; letter-spacing: .2em; color: #000;
-  transition: all .3s cubic-bezier(.2,.9,.25,1.2); }
+  transition: width .14s ease-out, height .14s ease-out, left .14s ease-out, top .14s ease-out, font-size .14s; }
 .cursor.link span { left: -26px; top: -26px; width: 52px; height: 52px; }
 .cursor.play span { left: -46px; top: -46px; width: 92px; height: 92px; font-size: 10px; text-transform: uppercase; }
 .tile { transition: transform .35s ease; transform-style: preserve-3d; }
@@ -255,7 +255,6 @@ body.intro-lock { overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) {
   .split .wi { transform: none; transition: none; }
-  .horse-reveal { height: auto; } .hr-sticky { position: relative; height: 62vh; }
   .pt { display: none; }
   .pop { opacity: 1; transform: none; }
 }
