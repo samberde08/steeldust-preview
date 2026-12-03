@@ -57,12 +57,15 @@
   }
   function hideSweep() { sweepCv.style.display = "none"; sweepHorse.classList.remove("on"); }
   var arrivingZoom = store("sd-zoom");
+  var docEl = document.documentElement;
   if (!reduce && store("sd-pt") === "1" && !arrivingZoom && !document.querySelector(".intro:not([hidden])")) {
-    sweepHorse.classList.add("on");
+    /* the head script already painted navy + horse; take over from it with no gap */
+    sweepHorse.classList.add("on", "now");
     sweep("cover", 1, function () {
-      setTimeout(function () { sweepHorse.classList.remove("on"); sweep("reveal", 900, hideSweep); }, 120);
+      docEl.classList.remove("pt-cover");
+      setTimeout(function () { sweepHorse.classList.remove("on", "now"); sweep("reveal", 900, hideSweep); }, 140);
     });
-  }
+  } else docEl.classList.remove("pt-cover");
   store("sd-pt", "0");
 
   /* Arriving through a tile (zoom-through from Home) */
@@ -70,9 +73,15 @@
     var zi = document.createElement("div"); zi.className = "zoom-in";
     zi.innerHTML = '<img src="' + arrivingZoom + '" alt="">';
     document.body.appendChild(zi);
-    requestAnimationFrame(function () { requestAnimationFrame(function () { zi.classList.add("out"); }); });
+    var zimg = zi.querySelector("img");
+    var startOut = function () {
+      docEl.classList.remove("zoom-cover");
+      requestAnimationFrame(function () { requestAnimationFrame(function () { zi.classList.add("out"); }); });
+    };
+    if (zimg.complete) startOut(); else { zimg.onload = startOut; zimg.onerror = startOut; }
     setTimeout(function () { zi.remove(); }, 1300);
   }
+  else docEl.classList.remove("zoom-cover");
   store("sd-zoom", "");
 
   function navTo(href) { location.href = href; }

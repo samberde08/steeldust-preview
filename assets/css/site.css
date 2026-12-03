@@ -417,3 +417,9 @@ html[data-font="c"] .site-header nav a, html[data-font="c"] .btn { letter-spacin
 .font-pick { position: fixed; right: 16px; bottom: 16px; z-index: 95; display: flex; gap: 4px; background: #fff; border: 1px solid var(--line); padding: 4px; font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; }
 .font-pick a { padding: 6px 9px; color: var(--ink); }
 .font-pick a.on { background: var(--navy); color: #fff; }
+
+/* Transition covers painted before first paint (removed by motion.js) */
+html.pt-cover::after, html.zoom-cover::after { content: ""; position: fixed; inset: 0; z-index: 899; pointer-events: none; }
+html.pt-cover::after { background: #00022E url(../brand/horse-white.svg) center / auto 110px no-repeat; }
+html.zoom-cover::after { background: #000 var(--zoomimg) center / cover no-repeat; transform: scale(1.35); filter: blur(4px); }
+.sweep-horse.now { transition: none; }
