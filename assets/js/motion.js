@@ -8,27 +8,104 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
 
-  /* ---------- Page transitions: navy panel with the white horse ---------- */
-  var pt = document.createElement("div");
-  pt.className = "pt"; pt.innerHTML = '<img src="' + HORSE + '" alt="">';
-  document.body.appendChild(pt);
-  if (!reduce && store("sd-pt") === "1" && !document.querySelector(".intro:not([hidden])")) {
-    pt.classList.add("cover");
-    requestAnimationFrame(function () { requestAnimationFrame(function () { pt.classList.add("leave"); }); });
-    setTimeout(function () { pt.classList.remove("cover", "leave"); }, 900);
+  /* ---------- Page transitions: a front of steel dust sweeps across ----------
+     Leaving: dust blows in from the left and settles into navy (horse in the middle).
+     Arriving: the navy blows away to the right, leaving a trail of dust. */
+  var sweepCv = document.createElement("canvas"); sweepCv.className = "sweep";
+  var sweepHorse = document.createElement("img"); sweepHorse.className = "sweep-horse"; sweepHorse.src = HORSE; sweepHorse.alt = "";
+  document.body.appendChild(sweepCv); document.body.appendChild(sweepHorse);
+  var NAVY = [0, 2, 46], DUST = [[0, 2, 46], [26, 32, 74], [92, 98, 120], [150, 155, 170], [200, 203, 214]];
+  var dustParts = [], dustRows = [];
+  (function seed() {
+    for (var i = 0; i < 1500; i++) {
+      var o = Math.pow(Math.random(), 1.6);              /* 0 = at the front, 1 = far out */
+      dustParts.push({ y: Math.random(), o: o, s: .6 + Math.random() * 2.6 * (1 - o * .6),
+        c: DUST[Math.min(4, Math.floor(o * 3.2 + Math.random() * 2))], a: .55 + Math.random() * .45, w: Math.random() * 6.28 });
+    }
+    var v = 0; for (var r = 0; r < 200; r++) { v += (Math.random() - .5) * .5; v *= .9; dustRows.push(v); }
+  })();
+  function sweep(mode, dur, done) {
+    var dpr = Math.min(devicePixelRatio || 1, 1.5), W = innerWidth, H = innerHeight;
+    sweepCv.width = W * dpr; sweepCv.height = H * dpr; sweepCv.style.display = "block";
+    var x = sweepCv.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var EDGE = Math.max(220, W * .32), t0 = null;
+    function frame(now) {
+      if (t0 === null) t0 = now;
+      var t = Math.min(1, (now - t0) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      var front = -EDGE * .4 + e * (W + EDGE * 1.4);
+      x.clearRect(0, 0, W, H);
+      x.fillStyle = "rgb(" + NAVY + ")";
+      var band = H / dustRows.length;
+      for (var r = 0; r < dustRows.length; r++) {             /* ragged edge of the navy */
+        var fx = front + dustRows[r] * EDGE * .35;
+        if (mode === "cover") x.fillRect(0, r * band, Math.max(0, fx), band + 1);
+        else x.fillRect(fx, r * band, W - fx + 2, band + 1);
+      }
+      for (var i = 0; i < dustParts.length; i++) {           /* the dust itself */
+        var p = dustParts[i], y = p.y * H, jit = dustRows[Math.floor(p.y * (dustRows.length - 1))] * EDGE * .35;
+        var px = mode === "cover" ? front + jit + p.o * EDGE * (1 - e * .5) : front + jit - p.o * EDGE * (1.2 - e * .4);
+        px += Math.sin(p.w + now / 260 + y * .02) * 14 * p.o;
+        var py = y + Math.cos(p.w + now / 330) * 10 * p.o;
+        var al = p.a * (1 - p.o * .75) * (mode === "cover" ? 1 : 1 - e * .6);
+        if (px < -10 || px > W + 10) continue;
+        x.fillStyle = "rgba(" + p.c + "," + al.toFixed(3) + ")";
+        x.fillRect(px, py, p.s, p.s);
+      }
+      if (t < 1) requestAnimationFrame(frame); else done && done();
+    }
+    requestAnimationFrame(frame);
+  }
+  function hideSweep() { sweepCv.style.display = "none"; sweepHorse.classList.remove("on"); }
+  var arrivingZoom = store("sd-zoom");
+  if (!reduce && store("sd-pt") === "1" && !arrivingZoom && !document.querySelector(".intro:not([hidden])")) {
+    sweepHorse.classList.add("on");
+    sweep("cover", 1, function () {
+      setTimeout(function () { sweepHorse.classList.remove("on"); sweep("reveal", 900, hideSweep); }, 120);
+    });
   }
   store("sd-pt", "0");
+
+  /* Arriving through a tile (zoom-through from Home) */
+  if (arrivingZoom && !reduce) {
+    var zi = document.createElement("div"); zi.className = "zoom-in";
+    zi.innerHTML = '<img src="' + arrivingZoom + '" alt="">';
+    document.body.appendChild(zi);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { zi.classList.add("out"); }); });
+    setTimeout(function () { zi.remove(); }, 1300);
+  }
+  store("sd-zoom", "");
+
+  function navTo(href) { location.href = href; }
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a[href]");
     if (!a || reduce || e.metaKey || e.ctrlKey || e.shiftKey || a.target === "_blank") return;
     var href = a.getAttribute("href");
     if (!/^[\w-]+\.html(\?.*)?$/.test(href)) return;
     if (a.getAttribute("aria-current") === "page") { e.preventDefault(); return; }
-    e.preventDefault(); store("sd-pt", "1");
-    pt.classList.add("enter");
-    setTimeout(function () { location.href = href; }, 520);
+    e.preventDefault();
+    if (a.hasAttribute("data-zoom")) {                    /* zoom through a tile */
+      var tiles = Array.prototype.slice.call(document.querySelectorAll("[data-featured] .tile"));
+      var mid = innerHeight / 2, t = tiles.sort(function (p, q) {
+        var rp = p.getBoundingClientRect(), rq = q.getBoundingClientRect();
+        return Math.abs(rp.top + rp.height / 2 - mid) - Math.abs(rq.top + rq.height / 2 - mid);
+      })[0];
+      var img = t && t.querySelector("img");
+      if (img) {
+        var r = t.getBoundingClientRect(), g = document.createElement("div"); g.className = "zoom-ghost";
+        g.innerHTML = '<img src="' + (img.currentSrc || img.src) + '" alt="">';
+        g.style.cssText = "top:" + r.top + "px;left:" + r.left + "px;width:" + r.width + "px;height:" + r.height + "px";
+        document.body.appendChild(g); g.getBoundingClientRect();
+        g.classList.add("go");
+        store("sd-zoom", img.currentSrc || img.src);
+        setTimeout(function () { navTo(href); }, 760);
+        return;
+      }
+    }
+    store("sd-pt", "1");
+    sweepHorse.classList.add("on");
+    sweep("cover", 620, function () { navTo(href); });
   });
-  addEventListener("pageshow", function (e) { if (e.persisted) pt.classList.remove("enter", "cover", "leave"); });
+  addEventListener("pageshow", function (e) { if (e.persisted) { hideSweep(); document.querySelectorAll(".zoom-ghost").forEach(function (g) { g.remove(); }); } });
 
   /* ---------- Word-by-word headline reveal ---------- */
   function split(node) {

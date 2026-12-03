@@ -193,6 +193,11 @@
       span.textContent = tc(max > 0 ? scrollY / max * LEN : 0);
       stc.classList.toggle("off", !!document.querySelector("[data-horse-reveal]") && scrollY < innerHeight * .7);
     };
-    addEventListener("scroll", upd, { passive: true }); upd();
+    var idleT;
+    stc.classList.add("idle");
+    addEventListener("scroll", function () {
+      upd(); stc.classList.remove("idle");
+      clearTimeout(idleT); idleT = setTimeout(function () { stc.classList.add("idle"); }, 1100);
+    }, { passive: true }); upd();
   }
 })();

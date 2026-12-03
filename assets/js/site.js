@@ -6,6 +6,22 @@
 
   function store(k, v) { try { if (v === undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k, v); } catch (e) { return null; } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  /* Headline font preview: ?font=a (Archivo Expanded), b (Syne), c (Big Shoulders), off = current Unbounded */
+  var FONTS = { a: "Archivo:wdth,wght@125,700..900", b: "Syne:wght@700;800", c: "Big+Shoulders+Display:wght@800;900" };
+  var fq = q.get("font"); if (fq) store("sd-font", fq);
+  var fk = store("sd-font");
+  if (fk && FONTS[fk]) {
+    document.documentElement.setAttribute("data-font", fk);
+    var fl0 = document.createElement("link"); fl0.rel = "stylesheet";
+    fl0.href = "https://fonts.googleapis.com/css2?family=" + FONTS[fk] + "&display=swap"; document.head.appendChild(fl0);
+  }
+  if (fk) {
+    var fp = document.createElement("div"); fp.className = "font-pick";
+    fp.innerHTML = [["off", "Now"], ["a", "A"], ["b", "B"], ["c", "C"]].map(function (o) {
+      return '<a href="?font=' + o[0] + '"' + ((fk || "off") === o[0] ? ' class="on"' : "") + ">" + o[1] + "</a>"; }).join("");
+    document.addEventListener("DOMContentLoaded", function () { document.body.appendChild(fp); });
+    if (document.body) document.body.appendChild(fp);
+  }
   var mailto = "mailto:" + cfg.email + "?subject=" + encodeURIComponent(cfg.emailSubject);
 
   /* Logo: horse mark (assets/brand/horse.svg), optionally with the name beside it */
