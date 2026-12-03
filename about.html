@@ -26,6 +26,14 @@
   .about-block { position: relative; z-index: 1; display: grid; grid-template-columns: 220px 1fr 1fr; gap: 40px; }
   .about-block h2 { font-family: var(--wide); font-weight: 800; font-size: 22px; letter-spacing: .04em; }
   .about-block .loc { grid-column: 2 / -1; font-style: italic; color: var(--gray); margin-top: -10px; }
+  .about-block.services { margin-top: clamp(40px, 6vw, 70px); }
+  .svc { grid-column: 2 / -1; list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .svc li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: clamp(16.5px, 1.4vw, 19px); }
+  .svc li b { font-family: var(--wide); font-weight: 700; font-size: .78em; letter-spacing: .08em; text-transform: uppercase; color: var(--navy); }
+  .about-close { position: relative; z-index: 1; margin-top: clamp(50px, 7vw, 90px); text-align: center; }
+  .close-catch { font-family: var(--wide); font-weight: 800; text-transform: uppercase; font-size: clamp(18px, 2.2vw, 28px); letter-spacing: .06em; }
+  .close-catch span { color: var(--navy); }
+  .close-line { font-size: clamp(18px, 1.8vw, 23px); font-style: italic; margin: 10px 0 28px; }
   .divider { position: relative; z-index: 1; border: 0; border-top: 1px solid var(--line); margin-top: clamp(50px, 7vw, 90px); }
 
   /* Meet the founder */
@@ -59,7 +67,7 @@
 
   @media (max-width: 900px) {
     .about-block { grid-template-columns: 1fr; gap: 18px; }
-    .about-block .loc { grid-column: auto; margin-top: 0; }
+    .svc { grid-column: auto; }
     .founder-body { grid-template-columns: 1fr; }
     .photo { max-width: 360px; margin-left: 22px; }
     .cols { grid-template-columns: 1fr 1fr; gap: 40px 24px; }
@@ -77,20 +85,34 @@
   <section class="about-us">
     <div class="ghost" aria-hidden="true"><span>Steeldust · Steeldust</span><span>Creative · Shoot · Edit</span><span>Post · Grow · Steeldust</span></div>
     <h1 class="catch rv"><span>Shoot.</span><span>Edit.</span><span>Post.</span><span class="grow">Grow.</span></h1>
+    <!-- McConnell's copy, word for word (text, Dec 2 2026) -->
     <div class="wrap about-block rv">
       <h2>ABOUT US</h2>
-      <p class="todo">[About Us text, column one: to come from McConnell]</p>
-      <p class="todo">[About Us text, column two: to come from McConnell]</p>
-      <p class="loc">Based in Dallas–Fort Worth &amp; Houston.</p>
+      <p>Founded in Texas, Steeldust Creative is a social-first content agency that helps businesses, brands and creators grow online.</p>
+      <p>We focus on short-form video, the kind that stops the scroll, fits each platform and turns viewers into customers. We've made content for national brands, college athletics and local businesses, and we bring the same standard to every client.</p>
+    </div>
+    <div class="wrap about-block services rv">
+      <h2>WHAT WE DO</h2>
+      <ul class="svc">
+        <li><b>Videography</b> – Cinema-grade production for brand films, events, athletes and products.</li>
+        <li><b>Photography</b> – Brand, product, lifestyle and event photos.</li>
+        <li><b>Full-Cut Editing</b> – Color, sound, motion graphics and pacing for every platform.</li>
+        <li><b>Social Media Management</b> – Content calendars, posting and community engagement, all handled for you.</li>
+        <li><b>Full-Service Retainers</b> – Monthly content, from shoot day to posted, done for you.</li>
+      </ul>
+    </div>
+    <div class="wrap about-close rv">
+      <p class="close-catch">Shoot. Edit. Post. <span>Grow.</span></p>
+      <p class="close-line">Let's build something people can't scroll past.</p>
     </div>
     <div class="wrap"><hr class="divider"></div>
   </section>
 
-  <!-- WHAT WE DO (draft copy from the brief, pending McConnell's approval) -->
+  <!-- Closing band -->
   <section class="what">
     <img class="ghost-horse" data-parallax=".3" src="assets/brand/horse.svg" alt="" style="height:95%;right:4%;top:8%">
     <div class="wrap" style="position:relative;z-index:1">
-      <h2 class="h-lg rv">We make brands impossible to <span class="outline">scroll past.</span></h2>
+      <h2 class="h-lg rv">Created to <span class="outline">Create.</span></h2>
       <span class="accent-bar rv"></span>
     </div>
   </section>

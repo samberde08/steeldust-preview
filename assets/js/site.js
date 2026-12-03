@@ -39,7 +39,7 @@
   var footer = document.querySelector("[data-footer]");
   if (footer) footer.outerHTML =
     '<footer class="site-footer">' +
-    '<div class="footer-top"><a class="btn big" href="' + mailto + '">Get in touch <span class="arrow">→</span></a>' +
+    '<div class="footer-top"><a class="btn big" href="' + mailto + '">Contact <span class="arrow">→</span></a>' +
     '<div class="footer-links">' + social + '</div></div>' +
     '<div class="footer-mid"><a href="index.html">' + logoHTML(true) + '</a><a href="mailto:' + cfg.email + '">' + cfg.email + '</a></div>' +
     '<p class="legal">© ' + new Date().getFullYear() + ' Steeldust Creative. All rights reserved. Steeldust Creative is a DBA of Gorman &amp; Gorman Industries LLC.</p>' +

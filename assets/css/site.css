@@ -284,3 +284,6 @@ body.intro-lock { overflow: hidden; }
   .btn.big { width: 100%; }
 }
 
+
+/* Contact page already has its own email button */
+body[data-page="contact"] .footer-top .btn { display: none; }
