@@ -42,7 +42,8 @@
       requestAnimationFrame(loop);
     })(t0);
   }
-  document.querySelectorAll("[data-reel]").forEach(function (box) {
+  /* (viewfinder on the showreel removed at McConnell's request, Dec 2) */
+  [].forEach.call([], function (box) {
     var v = box.querySelector("video"); if (!v) return;
     var vf = viewfinder({ label: "STEELDUST · SHOWREEL" });
     box.appendChild(vf); bindTC(vf, function () { return v; });

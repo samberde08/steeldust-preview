@@ -312,7 +312,7 @@ body[data-page="contact"] .footer-top .btn { display: none; }
 .vf-meter { position: absolute; bottom: 26px; right: 54px; width: 64px; display: grid; gap: 3px; }
 .vf-meter i { display: block; height: 3px; background: linear-gradient(90deg, #fff 0 70%, #ffd23c 70% 88%, #ff2d2d 88%); transform-origin: left; transform: scaleX(.12); }
 .hr-reel .vf { opacity: calc((var(--p, 0) - .85) * 6.6); }
-.reel .sound, .hr-reel .sound { bottom: 44px; right: 130px; z-index: 4; }
+.reel .sound, .hr-reel .sound { z-index: 4; }
 
 /* Film grain over footage */
 .reel::after, .hr-reel::after, .pl-slide::after {
@@ -372,7 +372,6 @@ html.pl-lock, html.pl-lock body { overflow: hidden; }
   .vf-c.tl, .vf-c.bl { left: 12px; } .vf-c.tr, .vf-c.br { right: 12px; }
   .vf-rec { top: 18px; left: 38px; } .vf-tc { top: 18px; right: 38px; }
   .vf-info { left: 38px; bottom: 18px; } .vf-meter { right: 38px; bottom: 19px; width: 44px; }
-  .reel .sound, .hr-reel .sound { bottom: 38px; right: 38px; }
   .pl-top { padding: 18px 20px; } .pl-bottom { left: 20px; right: 20px; bottom: 16px; }
   .pl-nav { display: none; } .pl-hint { display: none; }
   .vf-player .vf-rec, .vf-player .vf-tc { bottom: 50px; }
