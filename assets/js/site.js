@@ -25,7 +25,7 @@
   if (header) header.outerHTML =
     '<header class="site-header">' +
     '<nav aria-label="Primary"><a href="index.html"' + cur("home") + '>Home</a><a href="work.html"' + cur("work") + '>Work</a></nav>' +
-    '<a class="brand" href="index.html">' + logoHTML() + '<span class="tagline">SHOOT · EDIT · POST · GROW</span></a>' +
+    '<a class="brand" href="index.html">' + logoHTML(true) + '<span class="tagline">SHOOT · EDIT · POST · GROW</span></a>' +
     '<nav class="right" aria-label="Secondary">' + right + '</nav><span class="progress"></span></header>';
   /* nav labels roll on hover: duplicate the text for the slot-machine effect */
   document.querySelectorAll(".site-header nav a").forEach(function (a) {
@@ -87,14 +87,18 @@
     if ((m = url.match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/))) return '<iframe src="https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0" allow="autoplay; fullscreen" allowfullscreen></iframe>';
     return '<video src="' + url + '" controls autoplay playsinline></video>';
   }
-  function openVideo(url) { lb.querySelector(".frame").innerHTML = embed(url); lb.classList.add("open"); }
+  function openVideo(url) {
+    var fr = lb.querySelector(".frame"); fr.innerHTML = embed(url);
+    fr.classList.toggle("native", !!fr.querySelector("video")); lb.classList.add("open");
+  }
   function closeVideo() { lb.classList.remove("open"); lb.querySelector(".frame").innerHTML = ""; }
   lb.addEventListener("click", function (e) { if (e.target === lb || e.target.classList.contains("close")) closeVideo(); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeVideo(); });
 
   function tile(p, withHover) {
     return '<button class="tile" data-video="' + esc(p.video) + '" data-cat="' + esc(p.category) + '" aria-label="Play ' + esc(p.title) + '">' +
-      '<img src="' + esc(p.thumb) + '" alt="" loading="lazy">' + (withHover ? '<span class="hover">' + esc(p.title) + '</span>' : "") + '</button>';
+      '<img src="' + esc(p.thumb) + '" alt="" loading="lazy">' +
+      (p.loop ? '<video class="loop" muted loop playsinline preload="none" data-src="' + esc(p.loop) + '"></video>' : "") + (withHover ? '<span class="hover"><span>' + esc(p.client) + '<small>' + esc(p.title) + '</small></span></span>' : "") + '</button>';
   }
   function placeholders(n, featured) {
     var out = ""; for (var i = 0; i < n; i++) out += featured
@@ -125,6 +129,26 @@
     });
   }
   document.addEventListener("click", function (e) { var t = e.target.closest(".tile[data-video]"); if (t) openVideo(t.getAttribute("data-video")); });
+
+  /* Tile loops: play on hover (desktop) or while on screen (touch) */
+  function playLoop(t, on) {
+    var v = t.querySelector("video.loop"); if (!v) return;
+    if (on) {
+      if (!v.src) v.src = v.getAttribute("data-src");
+      var pr = v.play(); if (pr && pr.then) pr.then(function () { t.classList.add("playing"); }).catch(function () {});
+    } else { v.pause(); t.classList.remove("playing"); }
+  }
+  var hoverable = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still) {
+    if (hoverable) {
+      document.addEventListener("mouseover", function (e) { var t = e.target.closest(".tile[data-video]"); if (t && !t.contains(e.relatedTarget)) playLoop(t, true); });
+      document.addEventListener("mouseout", function (e) { var t = e.target.closest(".tile[data-video]"); if (t && !t.contains(e.relatedTarget)) playLoop(t, false); });
+    } else if ("IntersectionObserver" in window) {
+      var lio = new IntersectionObserver(function (es) { es.forEach(function (en) { playLoop(en.target, en.isIntersecting); }); }, { threshold: .6 });
+      document.querySelectorAll(".tile[data-video]").forEach(function (t) { lio.observe(t); });
+    }
+  }
 
   /* ---------- Scroll reveal ---------- */
   var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
