@@ -24,9 +24,9 @@ window.SITE = {
      srcMobile = optional vertical cut for phones
      poster    = 1920x1080 JPG shown while it loads */
   reel: {
-    src: "assets/reel/showreel.mp4",
-    srcMobile: "assets/reel/showreel-mobile.mp4",
-    poster: "assets/reel/showreel-poster.jpg"
+    src: "assets/reel/showreel-hd.mp4",
+    srcMobile: "assets/reel/showreel-hd-mobile.mp4",
+    poster: "assets/reel/showreel-hd-poster.jpg"
   },
 
   /* Filters on the Work page, in order. */
