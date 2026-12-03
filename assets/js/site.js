@@ -128,7 +128,7 @@
       wg.querySelectorAll(".tile[data-cat]").forEach(function (t) { t.classList.toggle("is-hidden", f !== "All" && t.getAttribute("data-cat") !== f); });
     });
   }
-  document.addEventListener("click", function (e) { var t = e.target.closest(".tile[data-video]"); if (t) openVideo(t.getAttribute("data-video")); });
+  /* tiles open in the project player (player.js) */
 
   /* Tile loops: play on hover (desktop) or while on screen (touch) */
   function playLoop(t, on) {
