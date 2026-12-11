@@ -6,9 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex"><!-- preview only: remove at launch -->
-<title>About | Steeldust Creative — Houston &amp; DFW Content Agency</title>
+<title>Steeldust Creative</title>
 <meta name="description" content="Steeldust Creative: shoot, edit, post, grow. A content agency and videographer based in Dallas–Fort Worth and Houston, founded by McConnell Gorman.">
-<meta property="og:title" content="About | Steeldust Creative">
+<meta property="og:title" content="Steeldust Creative">
 <meta property="og:description" content="Shoot. Edit. Post. Grow. Based in Dallas–Fort Worth &amp; Houston.">
 <meta property="og:image" content="assets/brand/og-image.jpg">
 <link rel="icon" href="assets/brand/favicon.png" type="image/png">
@@ -22,9 +22,8 @@
   .ghost span { font-family: var(--wide); font-weight: 900; font-size: clamp(110px, 20vw, 300px); line-height: .9; white-space: nowrap; color: #fff; -webkit-text-stroke: 2px #e7e7ec; paint-order: stroke fill; text-transform: uppercase; }
   .ghost span:nth-child(2) { margin-left: -12vw; }
   .ghost span:nth-child(3) { margin-left: -4vw; }
-  .catch { position: relative; z-index: 1; text-align: center; font-family: var(--wide); font-weight: 900; text-transform: uppercase; font-size: clamp(28px, 9.4vw, 150px); line-height: .95; letter-spacing: .01em; margin-bottom: clamp(50px, 8vw, 100px); }
-  .catch > span { display: block; color: #c9cad3; }
-  .catch > span.grow { color: var(--navy); }
+  .catch { position: relative; z-index: 1; text-align: center; font-family: var(--wide); font-weight: 900; text-transform: uppercase; font-size: clamp(16px, 3.5vw, 60px); line-height: 1.05; letter-spacing: 0; white-space: nowrap; color: #b4b5c0; padding: 0 var(--gutter); margin-bottom: clamp(50px, 8vw, 100px); }
+  .catch .grow { color: var(--navy); }
   .about-block { position: relative; z-index: 1; display: grid; grid-template-columns: 220px 1fr 1fr; gap: 40px; }
   .about-block h2 { font-family: var(--wide); font-weight: 800; font-size: 22px; letter-spacing: .04em; }
   .about-block .loc { grid-column: 2 / -1; font-style: italic; color: var(--gray); margin-top: -10px; }
@@ -55,7 +54,8 @@
 
   /* What we do */
   .what { --bg: #fafafb; position: relative; overflow: hidden; padding: clamp(70px, 9vw, 130px) 0 clamp(90px, 11vw, 160px); background: #fafafb; }
-  .what .h-lg { max-width: 1050px; }
+  .what .h-lg { white-space: nowrap; font-size: clamp(18px, 3.1vw, 50px); }
+  .what .h-lg .outline { -webkit-text-stroke-width: clamp(1.5px, .2vw, 2.5px); }
   .what .accent-bar { width: clamp(160px, 22vw, 320px); margin: 20px 0 0; }
   .cols { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(20px, 3vw, 44px); }
   .col { position: relative; }
@@ -76,6 +76,8 @@
     .col:nth-child(n) { margin-top: 0; } .col:nth-child(even) { margin-top: 50px; }
     .connector { display: none; }
   }
+  @media (max-width: 760px) { .catch { white-space: normal; font-size: clamp(30px, 9.4vw, 56px); }
+    .what .h-lg { white-space: normal; font-size: clamp(26px, 7.4vw, 44px); } .what .h-lg .bar { display: none; } .what .h-lg .outline { display: block; } }
   @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } .col:nth-child(even) { margin-top: 0; } }
 </style>
 </head>
@@ -85,8 +87,8 @@
 <main>
   <!-- ABOUT US -->
   <section class="about-us">
-    <div class="ghost" aria-hidden="true"><span>Steeldust · Steeldust</span><span>Creative · Shoot · Edit</span><span>Post · Grow · Steeldust</span></div>
-    <h1 class="catch rv"><span>Based in</span><span>DFW &amp;</span><span class="grow">Houston, TX</span></h1>
+    <div class="ghost" aria-hidden="true"><span>Steeldust · Steeldust</span><span>Creative · Creative</span><span>Steeldust · Steeldust</span></div>
+    <h1 class="catch rv">Your <span class="grow">Brand</span>, At Its Absolute <span class="grow">Best.</span></h1>
     <!-- McConnell's copy, word for word (text, Dec 2 2026) -->
     <div class="wrap about-block rv">
       <h2>ABOUT US</h2>
@@ -96,16 +98,15 @@
     <div class="wrap about-block services rv">
       <h2>WHAT WE DO</h2>
       <ul class="svc">
-        <li><b>Videography</b> – Cinema-grade production for brand films, events, athletes and products.</li>
-        <li><b>Photography</b> – Brand, product, lifestyle and event photos.</li>
+        <li><b>Videography</b> – Cinema-grade production for events, brands, businesses, etc.</li>
+        <li><b>Photography</b> – Events, Brands, Businesses, Product Photos</li>
         <li><b>Full-Cut Editing</b> – Color, sound, motion graphics and pacing for every platform.</li>
         <li><b>Social Media Management</b> – Content calendars, posting and community engagement, all handled for you.</li>
         <li><b>Full-Service Retainers</b> – Monthly content, from shoot day to posted, done for you.</li>
       </ul>
     </div>
     <div class="wrap about-close rv">
-      <p class="close-catch">Shoot. Edit. Post. <span>Grow.</span></p>
-      <p class="close-line">Let's get to work!</p>
+      <p class="close-catch">Let's get to <span>work.</span></p>
     </div>
     <div class="wrap"><hr class="divider"></div>
   </section>
@@ -114,7 +115,7 @@
   <section class="what">
     <img class="ghost-horse" data-parallax=".3" src="assets/brand/horse.svg" alt="" style="height:95%;right:4%;top:8%">
     <div class="wrap" style="position:relative;z-index:1">
-      <h2 class="h-lg rv">Created to <span class="outline">Create.</span></h2>
+      <h2 class="h-lg rv">Based in Texas, U.S.A. <span class="bar">|</span> <span class="outline">Nationwide</span></h2>
       <span class="accent-bar rv"></span>
     </div>
   </section>

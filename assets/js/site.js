@@ -114,7 +114,7 @@
   function tile(p, withHover) {
     return '<button class="tile" data-video="' + esc(p.video) + '" data-cat="' + esc(p.category) + '" aria-label="Play ' + esc(p.title) + '">' +
       '<img src="' + esc(p.thumb) + '" alt="" loading="lazy">' +
-      (p.loop ? '<video class="loop" muted loop playsinline preload="none" data-src="' + esc(p.loop) + '"></video>' : "") + (withHover ? '<span class="hover"><span>' + esc(p.client) + '<small>' + esc(p.title) + '</small></span></span>' : "") + '</button>';
+      (p.loop ? '<video class="loop" muted loop playsinline preload="none" data-src="' + esc(p.loop) + '"></video>' : "") + (withHover ? '<span class="hover"><span>' + esc(p.client) + (p.title !== p.client ? '<small>' + esc(p.title) + '</small>' : "") + '</span></span>' : "") + '</button>';
   }
   function placeholders(n, featured) {
     var out = ""; for (var i = 0; i < n; i++) out += featured
@@ -135,6 +135,7 @@
   /* Work: filters + grid */
   var wg = document.querySelector("[data-work]"), fl = document.querySelector("[data-filters]");
   if (wg) wg.innerHTML = S.projects.length ? S.projects.map(function (p) { return tile(p, true); }).join("") : placeholders(9, false);
+  if (fl && !cfg.showFilters) { fl.remove(); fl = null; } /* settings.showFilters brings them back */
   if (fl) {
     fl.innerHTML = ["All"].concat(S.categories).map(function (c, i) { return '<button aria-pressed="' + (i === 0) + '" data-f="' + esc(c) + '">' + esc(c) + '</button>'; }).join("");
     fl.addEventListener("click", function (e) {

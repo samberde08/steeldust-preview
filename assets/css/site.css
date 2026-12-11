@@ -122,6 +122,8 @@ body.no-tagline .tagline { display: none; }
 
 /* ---------- Trusted by ---------- */
 .trusted { padding: 56px 0; }
+.trusted-label::before, .trusted-label::after { content: ""; width: 56px; height: 1px; background: rgba(12,12,12,.18); }
+.trusted-label { margin: 0 0 26px; display: flex; align-items: center; justify-content: center; gap: 1.2rem; font-family: var(--wide); font-weight: 500; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: #6b6b72; }
 .trusted-head { padding: 0 var(--gutter); max-width: var(--max); margin: 0 auto 36px; }
 .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
 .marquee-track { display: flex; width: max-content; animation: marquee var(--dur, 40s) linear infinite; }
