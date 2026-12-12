@@ -41,6 +41,17 @@ window.SITE = {
       "video": "assets/video/breakaway.mp4",
       "loop": "assets/work/breakaway-loop.mp4",
       "thumb": "assets/work/breakaway.jpg",
+      "featured": true,
+      "credit": "With Respective Collective"
+    },
+    {
+      "title": "Premiere",
+      "client": "Werwulf Premiere",
+      "category": "Music & Events",
+      "credit": "With Armada Projects",
+      "video": "assets/video/werwulf-premiere.mp4",
+      "loop": "assets/work/werwulf-premiere-loop.mp4",
+      "thumb": "assets/work/werwulf-premiere.jpg",
       "featured": true
     },
     {
@@ -76,8 +87,15 @@ window.SITE = {
       "category": "Sports",
       "video": "assets/video/crown-golf.mp4",
       "loop": "assets/work/crown-golf-loop.mp4",
-      "thumb": "assets/work/crown-golf.jpg",
-      "featured": true
+      "thumb": "assets/work/crown-golf.jpg"
+    },
+    {
+      "title": "Soccer Cleat Launch",
+      "client": "Nike",
+      "category": "Brands",
+      "video": "assets/video/nike-cleat-launch.mp4",
+      "loop": "assets/work/nike-cleat-launch-loop.mp4",
+      "thumb": "assets/work/nike-cleat-launch.jpg"
     },
     {
       "title": "Shaq",
@@ -85,15 +103,8 @@ window.SITE = {
       "category": "Music & Events",
       "video": "assets/video/shaq.mp4",
       "loop": "assets/work/shaq-loop.mp4",
-      "thumb": "assets/work/shaq.jpg"
-    },
-    {
-      "title": "Bob Moses",
-      "client": "Bob Moses",
-      "category": "Music & Events",
-      "video": "assets/video/ig-clip-2.mp4",
-      "loop": "assets/work/ig-clip-2-loop.mp4",
-      "thumb": "assets/work/ig-clip-2.jpg"
+      "thumb": "assets/work/shaq.jpg",
+      "credit": "With Respective Collective"
     },
     {
       "title": "Somewhere Fest",
@@ -101,7 +112,8 @@ window.SITE = {
       "category": "Music & Events",
       "video": "assets/video/ig-clip-3.mp4",
       "loop": "assets/work/ig-clip-3-loop.mp4",
-      "thumb": "assets/work/ig-clip-3.jpg"
+      "thumb": "assets/work/ig-clip-3.jpg",
+      "credit": "With Respective Collective"
     }
   ],
   "clients": [
@@ -149,18 +161,15 @@ window.SITE = {
     },
     {
       "name": "Phenom Elite",
-      "logo": "",
-      "hidden": true
+      "logo": "assets/clients/logo-phenom-elite.png"
     },
     {
-      "name": "PGA Korn Ferry Tour",
-      "logo": "",
-      "hidden": true
+      "name": "PGA of America",
+      "logo": "assets/clients/logo-pga.png"
     },
     {
       "name": "NCAA",
-      "logo": "",
-      "hidden": true
+      "logo": "assets/clients/logo-ncaa.png"
     },
     {
       "name": "Dick's Sporting Goods",
@@ -169,8 +178,17 @@ window.SITE = {
     },
     {
       "name": "Cattle Country Festival",
-      "logo": "",
-      "hidden": true
+      "logo": "assets/clients/logo-cattle-country.png"
+    }
+  ],
+  "hidden_projects": [
+    {
+      "title": "Bob Moses",
+      "client": "Bob Moses",
+      "category": "Music & Events",
+      "video": "assets/video/ig-clip-2.mp4",
+      "loop": "assets/work/ig-clip-2-loop.mp4",
+      "thumb": "assets/work/ig-clip-2.jpg"
     }
   ]
 };

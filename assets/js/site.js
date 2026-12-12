@@ -114,7 +114,7 @@
   function tile(p, withHover) {
     return '<button class="tile" data-video="' + esc(p.video) + '" data-cat="' + esc(p.category) + '" aria-label="Play ' + esc(p.title) + '">' +
       '<img src="' + esc(p.thumb) + '" alt="" loading="lazy">' +
-      (p.loop ? '<video class="loop" muted loop playsinline preload="none" data-src="' + esc(p.loop) + '"></video>' : "") + (withHover ? '<span class="hover"><span>' + esc(p.client) + (p.title !== p.client ? '<small>' + esc(p.title) + '</small>' : "") + '</span></span>' : "") + '</button>';
+      (p.loop ? '<video class="loop" muted loop playsinline preload="none" data-src="' + esc(p.loop) + '"></video>' : "") + (withHover ? '<span class="hover"><span>' + esc(p.client) + '</span></span>' : "") + '</button>';
   }
   function placeholders(n, featured) {
     var out = ""; for (var i = 0; i < n; i++) out += featured
@@ -128,7 +128,7 @@
   if (fg) {
     var f = S.projects.filter(function (p) { return p.featured; }).slice(0, 9);
     fg.innerHTML = f.length ? f.map(function (p) {
-      return '<div class="tile-wrap">' + tile(p, false) + '<div class="meta"><span>' + esc(p.client) + '</span><span class="cat">' + esc(p.category) + '</span></div></div>';
+      return '<div class="tile-wrap">' + tile(p, false) + '<div class="meta"><span>' + esc(p.client) + '</span></div></div>';
     }).join("") : placeholders(6, true);
   }
 

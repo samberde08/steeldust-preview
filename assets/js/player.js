@@ -94,7 +94,7 @@
       v.onended = function () { if (idx < list.length - 1) step(1); else { v.currentTime = 0; v.play(); } };
     }
     pl.querySelector(".pl-client").textContent = p.client;
-    pl.querySelector(".pl-title").textContent = (p.title !== p.client ? p.title + " · " : "") + p.category;
+    pl.querySelector(".pl-title").textContent = p.credit || "";
     pl.querySelector(".pl-count").textContent = pad(idx + 1) + " / " + pad(list.length);
     pl.querySelector(".pl-prev").disabled = idx === 0;
     pl.querySelector(".pl-next").disabled = idx === list.length - 1;
