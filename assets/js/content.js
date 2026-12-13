@@ -74,7 +74,7 @@ window.SITE = {
     },
     {
       "title": "Week 2",
-      "client": "Houston",
+      "client": "Houston Football",
       "category": "Sports",
       "video": "assets/video/houston-week2.mp4",
       "loop": "assets/work/houston-week2-loop.mp4",
@@ -91,7 +91,7 @@ window.SITE = {
     },
     {
       "title": "Soccer Cleat Launch",
-      "client": "Nike",
+      "client": "Nike Cleat Activation",
       "category": "Brands",
       "video": "assets/video/nike-cleat-launch.mp4",
       "loop": "assets/work/nike-cleat-launch-loop.mp4",
@@ -114,6 +114,14 @@ window.SITE = {
       "loop": "assets/work/ig-clip-3-loop.mp4",
       "thumb": "assets/work/ig-clip-3.jpg",
       "credit": "With Respective Collective"
+    },
+    {
+      "title": "Bob Moses",
+      "client": "Bob Moses",
+      "category": "Music & Events",
+      "video": "assets/video/ig-clip-2.mp4",
+      "loop": "assets/work/ig-clip-2-loop.mp4",
+      "thumb": "assets/work/ig-clip-2.jpg"
     }
   ],
   "clients": [
@@ -179,16 +187,6 @@ window.SITE = {
     {
       "name": "Cattle Country Festival",
       "logo": "assets/clients/logo-cattle-country.png"
-    }
-  ],
-  "hidden_projects": [
-    {
-      "title": "Bob Moses",
-      "client": "Bob Moses",
-      "category": "Music & Events",
-      "video": "assets/video/ig-clip-2.mp4",
-      "loop": "assets/work/ig-clip-2-loop.mp4",
-      "thumb": "assets/work/ig-clip-2.jpg"
     }
   ]
 };

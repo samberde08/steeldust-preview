@@ -64,6 +64,17 @@
 
   document.querySelectorAll("[data-mailto]").forEach(function (a) { a.href = mailto; });
   document.querySelectorAll("[data-email]").forEach(function (a) { a.href = "mailto:" + cfg.email; a.textContent = cfg.email; });
+  /* Email links: many browsers have no mail app set up, so a mailto click can do nothing.
+     Copy the address too and say so, so the click always does something. */
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="mailto:"]');
+    if (!a) return;
+    try { navigator.clipboard && navigator.clipboard.writeText(cfg.email); } catch (err) {}
+    var t = document.querySelector(".mail-toast");
+    if (!t) { t = document.createElement("div"); t.className = "mail-toast"; document.body.appendChild(t); }
+    t.innerHTML = 'Email copied: <a href="mailto:' + cfg.email + '">' + cfg.email + '</a>';
+    t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove("on"); }, 5000);
+  });
   document.querySelectorAll("[data-instagram]").forEach(function (a) { a.href = cfg.instagram; a.textContent = cfg.instagramHandle; });
 
   /* ---------- Reel ---------- */

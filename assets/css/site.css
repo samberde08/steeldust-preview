@@ -424,3 +424,10 @@ html.pt-cover::after, html.zoom-cover::after { content: ""; position: fixed; ins
 html.pt-cover::after { background: #00022E url(../brand/horse-white.svg) center / auto 110px no-repeat; }
 html.zoom-cover::after { background: #000 var(--zoomimg) center / cover no-repeat; transform: scale(1.35); filter: blur(4px); }
 .sweep-horse.now { transition: none; }
+
+/* Email copied notice */
+.mail-toast { position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); z-index: 9999; opacity: 0; pointer-events: none;
+  background: #0c0c0c; color: #fff; padding: 14px 20px; font-family: var(--wide); font-size: 11px; letter-spacing: .14em; text-transform: uppercase;
+  transition: opacity .25s, transform .25s; max-width: calc(100vw - 32px); text-align: center; }
+.mail-toast a { color: #fff; text-transform: none; letter-spacing: .04em; text-decoration: underline; }
+.mail-toast.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
