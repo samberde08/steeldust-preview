@@ -200,10 +200,19 @@
     mark.appendChild(horse);
     var cv = document.createElement("canvas"); cv.className = "intro-dust"; intro.insertBefore(cv, intro.firstChild);
     var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
-    var src = new Image(), parts = [], t0 = 0, raf;
+    var src = new Image(), parts = [], t0 = 0, raf, started = false, finished = false;
     var DUST_END = 2050;
-    src.onload = function () {
+    /* Wait for the logo AND the site font before measuring: the font changes the
+       width of the name, which moves the mark. Measuring early made the dust land
+       a few px off the crisp logo on first visits (the "glitch"). Capped at 1.6 s. */
+    var srcReady = new Promise(function (res) { src.onload = res; src.onerror = res; });
+    var fontsReady = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+    var cap = new Promise(function (res) { setTimeout(res, 1600); });
+    Promise.race([Promise.all([srcReady, fontsReady]), cap]).then(function () { requestAnimationFrame(start); });
+    function start() {
+      if (started || finished) return; started = true;
+      var cr0 = cv.getBoundingClientRect(), W = cr0.width, H = cr0.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
       var mr = mark.getBoundingClientRect(), mw = mr.width, mh = mr.height;
       var cx = mr.left + mw / 2, cy = mr.top + mh / 2;
       var oc = document.createElement("canvas"), S = 2;
@@ -230,6 +239,10 @@
       function ease(p) { return 1 - Math.pow(1 - p, 3); }
       function frame(now) {
         if (!t0) t0 = now; var t = now - t0;
+        /* Follow the mark if anything shifts mid-animation (late font, phone URL bar). */
+        var cr = cv.getBoundingClientRect(), mn = mark.getBoundingClientRect();
+        if (Math.round(cr.width * dpr) !== cv.width || Math.round(cr.height * dpr) !== cv.height) { cv.width = Math.round(cr.width * dpr); cv.height = Math.round(cr.height * dpr); }
+        var ox = mn.left - mr.left - cr.left, oy = mn.top - mr.top - cr.top;
         ctx.clearRect(0, 0, cv.width, cv.height); ctx.fillStyle = "#0a0a0a";
         for (var k = 0; k < parts.length; k++) {
           var p = parts[k], q = Math.min(1, Math.max(0, (t - p.d) / p.dur)), e = ease(q);
@@ -240,29 +253,31 @@
             x += (p.tx - x) * m; y += (p.ty - y) * m; }
           if (p.loose) { var after = Math.max(0, t - p.d - p.dur); a += after / 900; r += after * .12; x = cx + Math.cos(a) * r; y = cy + Math.sin(a) * r; al *= Math.max(0, 1 - after / 700); }
           if (al <= 0) continue;
-          ctx.globalAlpha = al; ctx.fillRect(x * dpr, y * dpr, p.s, p.s);
+          ctx.globalAlpha = al; ctx.fillRect((x + ox) * dpr, (y + oy) * dpr, p.s, p.s);
         }
         if (t < DUST_END + 900) raf = requestAnimationFrame(frame);
       }
       raf = requestAnimationFrame(frame);
       horse.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: DUST_END - 350, easing: "ease-out", fill: "forwards" });
       cv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: DUST_END, easing: "ease-in", fill: "forwards" });
-    };
+      /* Name + timeout run off the same clock as the dust, so a slow phone can't
+         show the name before the horse or cut the swirl short. */
+      spans.forEach(function (s, i) { setTimeout(function () { s.classList.add("on"); }, 2000 + i * 55); });
+      setTimeout(function () { sub.style.transition = "opacity .4s"; sub.style.opacity = 1; }, 2000 + spans.length * 55);
+      setTimeout(finish, 3700);
+    }
     src.src = "assets/brand/horse.svg";
     var name = intro.querySelector(".intro-name .type");
     var chars = name.textContent.split(""); name.textContent = "";
     var spans = chars.map(function (c) { var s = document.createElement("span"); s.className = "ch"; s.textContent = c === " " ? " " : c; name.appendChild(s); return s; });
     var sub = intro.querySelector(".intro-name small"); sub.style.opacity = 0;
-    spans.forEach(function (s, i) { setTimeout(function () { s.classList.add("on"); }, 2000 + i * 55); });
-    setTimeout(function () { sub.style.transition = "opacity .4s"; sub.style.opacity = 1; }, 2000 + spans.length * 55);
-    var finished = false;
+    setTimeout(finish, 7000); /* safety net if anything above never fires */
     function finish() {
       if (finished) return; finished = true;
       intro.classList.add("done"); document.body.classList.remove("intro-lock");
       window.SD_INTRO_PLAYING = false; document.dispatchEvent(new Event("sd:intro-done"));
       cancelAnimationFrame(raf); setTimeout(function () { intro.remove(); }, 600);
     }
-    setTimeout(finish, 3700);
     intro.addEventListener("click", finish);
     document.addEventListener("keydown", finish, { once: true });
   } else if (intro) intro.remove();
