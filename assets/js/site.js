@@ -193,38 +193,76 @@
     document.body.classList.add("intro-lock");
     intro.hidden = false;
     var mark = intro.querySelector(".intro-mark");
-    /* The horse is cut into a 3x3 grid of pieces; each starts big and offset,
-       then scales down and snaps into place. */
-    var N = 3, k = 0;
-    for (var r = 0; r < N; r++) for (var c = 0; c < N; c++) {
-      var d = document.createElement("img"); d.className = "piece"; d.src = "assets/brand/horse.svg"; d.alt = "";
-      var t = r * 100 / N, l = c * 100 / N, b = 100 - (r + 1) * 100 / N, rt = 100 - (c + 1) * 100 / N;
-      d.style.clipPath = "inset(" + t + "% " + rt + "% " + b + "% " + l + "%)";
-      mark.appendChild(d);
-      var dx = (c - 1) * 140 + (Math.random() - .5) * 60, dy = (r - 1) * 140 + (Math.random() - .5) * 60;
-      d.animate([
-        { transform: "translate(" + dx + "%," + dy + "%) scale(3.2) rotate(" + (k % 2 ? 14 : -14) + "deg)", opacity: 0 },
-        { opacity: 1, offset: .3 },
-        { transform: "none", opacity: 1 }
-      ], { duration: 850, delay: 100 + k * 55, easing: "cubic-bezier(.2,.9,.25,1.12)", fill: "forwards" });
-      k++;
-    }
-    mark.animate([{ transform: "scale(1)" }, { transform: "scale(1.06)" }, { transform: "scale(1)" }],
-      { duration: 260, delay: 1380, easing: "ease-out" });
+    /* Dust swirl: the horse is sampled into a few thousand specks that start
+       scattered in a wide vortex, spiral in and settle into the mark; then the
+       crisp logo fades in over them. Loose dust keeps swirling and drifts off. */
+    var horse = document.createElement("img"); horse.className = "piece"; horse.src = "assets/brand/horse.svg"; horse.alt = "";
+    mark.appendChild(horse);
+    var cv = document.createElement("canvas"); cv.className = "intro-dust"; intro.insertBefore(cv, intro.firstChild);
+    var ctx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
+    var src = new Image(), parts = [], t0 = 0, raf;
+    var DUST_END = 2050;
+    src.onload = function () {
+      var mr = mark.getBoundingClientRect(), mw = mr.width, mh = mr.height;
+      var cx = mr.left + mw / 2, cy = mr.top + mh / 2;
+      var oc = document.createElement("canvas"), S = 2;
+      oc.width = Math.round(mw * S); oc.height = Math.round(mh * S);
+      var o = oc.getContext("2d"); o.drawImage(src, 0, 0, oc.width, oc.height);
+      var px = o.getImageData(0, 0, oc.width, oc.height).data;
+      var step = Math.max(2, Math.round(mw * S / 95)), far = Math.hypot(W, H) * .62;
+      function polar(x, y) { return [Math.hypot(x - cx, y - cy), Math.atan2(y - cy, x - cx)]; }
+      function add(tx, ty, loose) {
+        var tp = polar(tx, ty), r0 = far * (.35 + Math.random() * .75);
+        var a0 = (Math.floor(Math.random() * 3) * 2.094) + r0 / far * 3.2 + (Math.random() - .5) * .9;
+        var turns = (.9 + Math.random() * .5) * Math.PI * 2;
+        parts.push({ tx: tx, ty: ty, r0: r0, a0: a0, rt: tp[0], at: tp[1] - turns, loose: loose,
+          d: Math.random() * 300, dur: 1000 + Math.random() * 250,
+          s: (loose ? .6 + Math.random() * 1.1 : .7 + Math.random() * 1.2) * dpr, al: loose ? .15 + Math.random() * .35 : .45 + Math.random() * .5,
+          j: Math.random() * 6.283 });
+      }
+      for (var y = 0; y < oc.height; y += step) for (var x = 0; x < oc.width; x += step) {
+        var jx = x + Math.random() * step, jy = y + Math.random() * step;
+        var i = (Math.min(oc.height - 1, jy | 0) * oc.width + Math.min(oc.width - 1, jx | 0)) * 4;
+        if (px[i + 3] > 120) add(mr.left + jx / S, mr.top + jy / S, false);
+      }
+      for (var n = 0; n < 700; n++) { var ang = Math.random() * 6.283, rr = mh * (.55 + Math.random() * .9); add(cx + Math.cos(ang) * rr, cy + Math.sin(ang) * rr, true); }
+      function ease(p) { return 1 - Math.pow(1 - p, 3); }
+      function frame(now) {
+        if (!t0) t0 = now; var t = now - t0;
+        ctx.clearRect(0, 0, cv.width, cv.height); ctx.fillStyle = "#0a0a0a";
+        for (var k = 0; k < parts.length; k++) {
+          var p = parts[k], q = Math.min(1, Math.max(0, (t - p.d) / p.dur)), e = ease(q);
+          var r = p.r0 + (p.rt - p.r0) * e, a = p.a0 + (p.at - p.a0) * e;
+          var wob = (1 - e) * 14; r += Math.sin(t / 180 + p.j) * wob;
+          var x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r, al = p.al * Math.min(1, q * 4);
+          if (!p.loose) { var m = Math.min(1, Math.max(0, (q - .45) / .4)); m = m * m * (3 - 2 * m);
+            x += (p.tx - x) * m; y += (p.ty - y) * m; }
+          if (p.loose) { var after = Math.max(0, t - p.d - p.dur); a += after / 900; r += after * .12; x = cx + Math.cos(a) * r; y = cy + Math.sin(a) * r; al *= Math.max(0, 1 - after / 700); }
+          if (al <= 0) continue;
+          ctx.globalAlpha = al; ctx.fillRect(x * dpr, y * dpr, p.s, p.s);
+        }
+        if (t < DUST_END + 900) raf = requestAnimationFrame(frame);
+      }
+      raf = requestAnimationFrame(frame);
+      horse.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: DUST_END - 350, easing: "ease-out", fill: "forwards" });
+      cv.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, delay: DUST_END, easing: "ease-in", fill: "forwards" });
+    };
+    src.src = "assets/brand/horse.svg";
     var name = intro.querySelector(".intro-name .type");
     var chars = name.textContent.split(""); name.textContent = "";
     var spans = chars.map(function (c) { var s = document.createElement("span"); s.className = "ch"; s.textContent = c === " " ? " " : c; name.appendChild(s); return s; });
     var sub = intro.querySelector(".intro-name small"); sub.style.opacity = 0;
-    spans.forEach(function (s, i) { setTimeout(function () { s.classList.add("on"); }, 1450 + i * 55); });
-    setTimeout(function () { sub.style.transition = "opacity .4s"; sub.style.opacity = 1; }, 1450 + spans.length * 55);
+    spans.forEach(function (s, i) { setTimeout(function () { s.classList.add("on"); }, 2000 + i * 55); });
+    setTimeout(function () { sub.style.transition = "opacity .4s"; sub.style.opacity = 1; }, 2000 + spans.length * 55);
     var finished = false;
     function finish() {
       if (finished) return; finished = true;
       intro.classList.add("done"); document.body.classList.remove("intro-lock");
       window.SD_INTRO_PLAYING = false; document.dispatchEvent(new Event("sd:intro-done"));
-      setTimeout(function () { intro.remove(); }, 600);
+      cancelAnimationFrame(raf); setTimeout(function () { intro.remove(); }, 600);
     }
-    setTimeout(finish, 2900);
+    setTimeout(finish, 3700);
     intro.addEventListener("click", finish);
     document.addEventListener("keydown", finish, { once: true });
   } else if (intro) intro.remove();

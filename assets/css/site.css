@@ -193,6 +193,8 @@ body.no-tagline .tagline { display: none; }
 .intro-name small { display: block; font-weight: 500; font-size: .32em; letter-spacing: .9em; margin-top: .6em; }
 .intro-name .ch { opacity: 0; display: inline-block; }
 .intro-name .ch.on { opacity: 1; }
+.intro-dust { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.intro-inner { position: relative; z-index: 1; }
 .intro .skip { position: absolute; bottom: 26px; font-family: var(--wide); font-size: 9px; letter-spacing: .3em; color: var(--gray); }
 body.intro-lock { overflow: hidden; }
 
