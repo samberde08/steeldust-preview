@@ -77,6 +77,35 @@
   });
   document.querySelectorAll("[data-instagram]").forEach(function (a) { a.href = cfg.instagram; a.textContent = cfg.instagramHandle; });
 
+  /* ---------- Contact form ----------
+     Sent through FormSubmit to settings.email. The inbox owner must click the
+     activation link FormSubmit emails after the first ever submission.
+     If sending fails, the visitor gets an email link with their answers filled in. */
+  var inq = document.querySelector("[data-inquiry]");
+  if (inq) inq.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = inq.querySelector("button"), st = inq.querySelector(".f-status");
+    if (btn.disabled) return;
+    var d = {}; new FormData(inq).forEach(function (v, k) { d[k] = String(v).trim(); });
+    if (d._honey) return;
+    btn.disabled = true; st.textContent = "Sending...";
+    var body = { Name: d.name, email: d.email, Business: d.business, Budget: d.budget, "What they need": d.message,
+      _subject: cfg.emailSubject + " - " + d.name, _template: "table" };
+    fetch("https://formsubmit.co/ajax/" + cfg.email, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (String(r.success) !== "true") throw new Error(r.message || "not sent");
+        inq.reset(); st.textContent = "Thanks, your message was sent.";
+      })
+      .catch(function () {
+        var text = "Name: " + d.name + "\nEmail: " + d.email + "\nBusiness: " + d.business + "\nBudget: " + d.budget + "\n\n" + d.message;
+        st.textContent = "That didn't send. Please ";
+        var a = document.createElement("a"); a.href = mailto + "&body=" + encodeURIComponent(text); a.textContent = "email us instead";
+        st.appendChild(a); st.appendChild(document.createTextNode("."));
+      })
+      .then(function () { btn.disabled = false; });
+  });
+
   /* ---------- Reel ---------- */
   document.querySelectorAll("[data-reel]").forEach(function (box) {
     var r = S.reel, mobile = matchMedia("(max-width: 760px)").matches;

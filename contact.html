@@ -5,10 +5,9 @@
 <script>/* paint the transition cover before the page shows (no flash) */try{var _s=sessionStorage,_h=document.documentElement;if(_s.getItem("sd-zoom")){_h.classList.add("zoom-cover");_h.style.setProperty("--zoomimg",'url("'+_s.getItem("sd-zoom")+'")')}else if(_s.getItem("sd-pt")==="1")_h.classList.add("pt-cover")}catch(e){}</script>
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex"><!-- preview only: remove at launch -->
-<title>Steeldust Creative</title>
+<title>Contact | Steeldust Creative</title>
 <meta name="description" content="Start a project with Steeldust Creative, a videographer and content agency serving Houston and Dallas–Fort Worth, TX.">
-<meta property="og:title" content="Steeldust Creative">
+<meta property="og:title" content="Contact | Steeldust Creative">
 <meta property="og:description" content="Let's build something. Houston &amp; DFW.">
 <meta property="og:image" content="assets/brand/og-image.jpg">
 <link rel="icon" href="assets/brand/favicon.png" type="image/png">
@@ -28,16 +27,44 @@
   .row dd { font-size: clamp(18px, 2vw, 24px); }
   .row dd a { border-bottom: 1px solid transparent; transition: border-color .2s; }
   .row dd a:hover { border-color: var(--ink); }
+  .inquiry { max-width: 620px; margin: 0 auto 64px; text-align: left; display: grid; gap: 24px; }
+  .f-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .inquiry label { display: grid; gap: 10px; font-family: var(--wide); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--navy); }
+  .inquiry input, .inquiry textarea { width: 100%; box-sizing: border-box; border: 1px solid #b9b9c2; border-radius: 0; background: #fff; color: var(--ink); padding: 14px; font: 400 18px/1.4 var(--serif); letter-spacing: 0; text-transform: none; }
+  .inquiry textarea { resize: vertical; }
+  .inquiry input:focus, .inquiry textarea:focus { outline: 2px solid var(--navy); outline-offset: 0; border-color: var(--navy); }
+  .inquiry .hp { position: absolute; left: -9999px; width: 1px; }
+  .inquiry .btn { justify-self: center; border: 0; cursor: pointer; }
+  .inquiry .btn[disabled] { opacity: .5; cursor: default; }
+  .f-status { margin: 0; text-align: center; font-size: 18px; }
+  .f-status:empty { display: none; }
+  .f-status a { text-decoration: underline; }
+  @media (max-width: 640px) { .f-row { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body data-page="contact">
 <div data-header></div>
 
 <div class="contact-wrap">
-<img class="ghost-horse" data-parallax=".2" src="assets/brand/horse.svg" alt="" style="height:85%;right:-4%;top:12%">
+<img class="ghost-horse" data-parallax=".2" src="assets/brand/horse.svg" alt="" style="height:min(85%, 680px);right:-4%;top:90px">
 <main class="contact">
   <h1 class="h-xl rv">Let's <span class="outline">Work</span></h1>
   <span class="accent-bar rv"></span>
+
+  <form class="inquiry rv" data-inquiry>
+    <div class="f-row">
+      <label>Name<input name="name" type="text" autocomplete="name" required></label>
+      <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    </div>
+    <div class="f-row">
+      <label>Business<input name="business" type="text" autocomplete="organization"></label>
+      <label>Budget<input name="budget" type="text"></label>
+    </div>
+    <label>What do you need?<textarea name="message" rows="5" required></textarea></label>
+    <input class="hp" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn big" type="submit">Send <span class="arrow">→</span></button>
+    <p class="f-status" role="status" aria-live="polite"></p>
+  </form>
 
   <dl class="rows rv">
     <div class="row"><dt>Email</dt><dd><a data-email></a></dd></div>

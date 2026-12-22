@@ -3,11 +3,11 @@ window.SITE = {
   "settings": {
     "showTagline": false,
     "showServices": false,
-    "playIntro": true,
+    "playIntro": false,
     "email": "mcconnell@steeldustcreative.com",
     "emailSubject": "Steeldust Creative Inquiry",
-    "instagram": "https://www.instagram.com/mcconn3ll/",
-    "instagramHandle": "@mcconn3ll",
+    "instagram": "https://www.instagram.com/steeldustcreative/",
+    "instagramHandle": "@steeldustcreative",
     "youtube": "",
     "vimeo": "",
     "location": "Houston & DFW",
@@ -46,7 +46,7 @@ window.SITE = {
     },
     {
       "title": "Premiere",
-      "client": "Werwulf Premiere",
+      "client": "Werwulf Premiere - Overnight Edit",
       "category": "Music & Events",
       "credit": "With Armada Projects",
       "video": "assets/video/werwulf-premiere.mp4",
