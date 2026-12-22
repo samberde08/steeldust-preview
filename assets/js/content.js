@@ -139,7 +139,8 @@ window.SITE = {
     },
     {
       "name": "Breakaway",
-      "logo": "assets/clients/breakaway.svg"
+      "logo": "assets/clients/breakaway.svg",
+      "hidden": true
     },
     {
       "name": "Nike",

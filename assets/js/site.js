@@ -89,7 +89,7 @@
     var d = {}; new FormData(inq).forEach(function (v, k) { d[k] = String(v).trim(); });
     if (d._honey) return;
     btn.disabled = true; st.textContent = "Sending...";
-    var body = { Name: d.name, email: d.email, Business: d.business, Budget: d.budget, "What they need": d.message,
+    var body = { Name: d.name, email: d.email, "Company / Brand": d.business, Budget: d.budget, "What are we creating?": d.message,
       _subject: cfg.emailSubject + " - " + d.name, _template: "table" };
     fetch("https://formsubmit.co/ajax/" + cfg.email, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
       .then(function (r) { return r.json(); })
@@ -98,7 +98,7 @@
         inq.reset(); st.textContent = "Thanks, your message was sent.";
       })
       .catch(function () {
-        var text = "Name: " + d.name + "\nEmail: " + d.email + "\nBusiness: " + d.business + "\nBudget: " + d.budget + "\n\n" + d.message;
+        var text = "Name: " + d.name + "\nEmail: " + d.email + "\nCompany / Brand: " + d.business + "\nBudget: " + d.budget + "\n\n" + d.message;
         st.textContent = "That didn't send. Please ";
         var a = document.createElement("a"); a.href = mailto + "&body=" + encodeURIComponent(text); a.textContent = "email us instead";
         st.appendChild(a); st.appendChild(document.createTextNode("."));
